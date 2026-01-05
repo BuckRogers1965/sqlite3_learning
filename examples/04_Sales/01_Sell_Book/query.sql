@@ -1,0 +1,1 @@
+UPDATE books SET stock = stock - 1 WHERE title = 'The Hobbit';

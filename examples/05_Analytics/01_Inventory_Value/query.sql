@@ -1,0 +1,1 @@
+SELECT SUM(price * stock) as total_value FROM books;

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>1. Building the Bookstore</title>
+    <style>
+        body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; color: #333; background: #f4f6f9; margin: 0; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+        
+        /* Header & Nav */
+        header { background: #2c3e50; color: white; padding: 40px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { margin: 0 0 10px 0; }
+        
+        nav { background: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 30px; border-bottom: 3px solid #3498db; display: flex; flex-wrap: wrap; gap: 15px; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; }
+        nav a:hover { color: #3498db; text-decoration: underline; }
+        nav a.home { font-weight: bold; color: #2c3e50; border-right: 2px solid #eee; padding-right: 15px; }
+        
+        /* Content */
+        .example { background: white; padding: 40px; border-radius: 8px; margin-bottom: 40px; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .description { font-size: 1.1em; color: #444; margin-bottom: 30px; }
+        .description code { background: #f0f0f0; padding: 2px 5px; border-radius: 4px; color: #e74c3c; font-family: monospace; }
+        
+        /* Context Banner */
+        .context-banner { background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin-bottom: 25px; border-radius: 4px; color: #856404; }
+        
+        /* Code Grid */
+        .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 1000px) { .code-grid { grid-template-columns: 1fr; } }
+        
+        .code-header { background: #eef2f7; color: #506690; padding: 10px 15px; font-weight: bold; border-radius: 6px 6px 0 0; border: 1px solid #e1e4e8; border-bottom: none; }
+        .code-block { background: #282c34; color: #abb2bf; padding: 20px; border-radius: 0 0 6px 6px; overflow-x: auto; font-family: monospace; }
+        .code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word;}
+        .result-box { border: 1px solid #e1e4e8; border-radius: 0 0 6px 6px; overflow-x: auto; }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        th { background: #f8f9fa; text-align: left; padding: 12px; border-bottom: 2px solid #dee2e6; }
+        td { padding: 12px; border-bottom: 1px solid #eee; }
+        
+        /* Reference & Attribution */
+        .reference { background: #e7f3ff; border-left: 4px solid #2196F3; padding: 15px; margin-top: 25px; border-radius: 4px; }
+        .reference strong { display: block; margin-bottom: 5px; color: #1976d2; }
+        .reference a { color: #2196F3; font-weight: bold; text-decoration: none; }
+        .reference a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>1. Building the Bookstore</h1>
+            <p>Interactive SQL Master Course. Building a Bookstore Database step-by-step.</p>
+        </header>
+        <nav><a href="index.html" class="home">Course Index</a><a href="01_Schema.html">1. Building the Bookstore</a><a href="02_Inventory.html">2. Stocking the Shelves</a><a href="03_Searching.html">3. Helping Customers</a><a href="04_Sales.html">4. Making Sales</a><a href="05_Analytics.html">5. Manager Reports</a></nav>
+<div class="example"><h2>Topic Overview</h2><p>Examples in this section:</p><ul><li>01 Create Books</li><li>02 Create Customers</li></ul></div>
+        <div class="example">
+            <h2>01 Create Books</h2>
+            
+            <div class="description">
+                
+    <p>Every SQL project starts with <code>CREATE TABLE</code>. This defines the "shape" of your data.</p>
+    <ul>
+        <li><code>INTEGER PRIMARY KEY</code>: This is critical. It gives every book a unique ID number automatically. It's like a barcode.</li>
+        <li><code>REAL</code>: Used for decimal numbers (like prices).</li>
+        <li><code>TEXT</code>: Used for strings (words).</li>
+    </ul>
+    <div class="reference">
+        <strong>Attribution:</strong>
+        <a href="https://www.sqlite.org/lang_createtable.html" target="_blank">SQLite Docs: CREATE TABLE</a>
+    </div>
+    
+            </div>
+            
+            <div class="context-banner">
+                <strong>Story Context:</strong> We need to set up the foundation before we can sell anything.
+            </div>
+
+            <div class="code-grid">
+                <div>
+                    <div class="code-header">Your SQL Command</div>
+                    <div class="code-block"><pre>CREATE TABLE books (
+    id INTEGER PRIMARY KEY,
+    title TEXT,
+    author TEXT,
+    price REAL,
+    stock INTEGER
+);</pre></div>
+                </div>
+                <div>
+                    <div class="code-header">Result / Database State</div>
+                    <div class="result-box"><div style='padding:15px; color:#2e7d32; background:#e8f5e9;'><strong>✓ Command Executed Successfully</strong></div><div style='padding:10px; background:#f8f9fa; border-top:1px solid #eee;'><strong>Current Table State:</strong></div><div style='padding:20px; color:#666;'><em>Query ran successfully, but found no matching rows.</em></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="example">
+            <h2>02 Create Customers</h2>
+            
+            <div class="description">
+                
+    <p>We need a place to store people who buy our books. We create a second table.</p>
+    <p><strong>Design Tip:</strong> Notice we don't store "Books Bought" here. That would be messy. We keep customers and books separate for now.</p>
+    <div class="reference">
+        <strong>Attribution:</strong>
+        <a href="https://www.w3schools.com/sql/sql_datatypes.asp" target="_blank">W3Schools: SQL Data Types</a>
+    </div>
+    
+            </div>
+            
+            <div class="context-banner">
+                <strong>Story Context:</strong> We need to set up the foundation before we can sell anything.
+            </div>
+
+            <div class="code-grid">
+                <div>
+                    <div class="code-header">Your SQL Command</div>
+                    <div class="code-block"><pre>CREATE TABLE customers (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    email TEXT
+);</pre></div>
+                </div>
+                <div>
+                    <div class="code-header">Result / Database State</div>
+                    <div class="result-box"><div style='padding:15px; color:#2e7d32; background:#e8f5e9;'><strong>✓ Command Executed Successfully</strong></div><div style='padding:10px; background:#f8f9fa; border-top:1px solid #eee;'><strong>Current Table State:</strong></div><div style='padding:20px; color:#666;'><em>Query ran successfully, but found no matching rows.</em></div></div>
+                </div>
+            </div>
+        </div>
+</div></body></html>
